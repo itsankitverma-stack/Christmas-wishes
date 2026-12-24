@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251f">
+<title>A Christmas Card for You</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px;overflow:hidden;color:#fff8e9;background:radial-gradient(ellipse at 50% 15%,#285442,#10251f 65%,#091713);font-family:Georgia,serif}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.wrap{position:relative;z-index:1;width:min(100%,440px);text-align:center}
+.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e8d6ac;margin-bottom:25px}
+h1{font-size:clamp(34px,8vw,48px);font-weight:400;margin:0 0 12px}
+.sub{font:13px/1.7 Arial,sans-serif;color:#d5e2d8;margin:0 auto 30px;max-width:300px}
+.scene{height:330px;display:grid;place-items:center;perspective:1100px}
+.card{position:relative;width:250px;height:310px;cursor:pointer;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.75,.2,1);filter:drop-shadow(0 22px 24px #0006)}
+.card.open{transform:rotateY(-8deg) rotateX(2deg)}
+.cover,.inside{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;overflow:hidden}
+.cover{background:linear-gradient(145deg,#b52e3d,#7b1829);border:1px solid #e7bd8b;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 8px #ffffff12,inset 0 0 0 10px #e7bd8b55}
+.cover:before,.cover:after{content:"✦";position:absolute;color:#f5dca9;font-size:20px}.cover:before{top:20px;left:22px}.cover:after{bottom:20px;right:22px}
+.wreath{font-size:82px;line-height:1.2;filter:drop-shadow(0 4px 5px #3a0914)}
+.cover-title{font-size:31px;line-height:1.1;margin-top:12px;color:#fff0d1}
+.cover-small{font:9px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#f2d6b1;margin-top:13px}
+.inside{transform:rotateY(180deg);background:#fff5df;color:#31513e;border:1px solid #e6c99b;padding:24px 19px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 8px #fff9ee}
+.inside .tree{font-size:49px;margin-bottom:9px}
+.inside h2{font-size:29px;font-weight:400;margin:0 0 12px}
+.inside p{font-size:15px;line-height:1.65;margin:0;color:#526b59}
+.inside .signature{font:10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:18px;color:#9b6b55}
+.card.open .cover{animation:fold 1s forwards;transform-origin:left center}
+@keyframes fold{to{transform:rotateY(-165deg);opacity:.2}}
+.hint{font:10px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#d7c59f;margin-top:9px}
+.gift-area{height:70px;margin-top:12px;opacity:0;transform:translateY(10px);transition:.6s;pointer-events:none}
+.gift-area.show{opacity:1;transform:none;pointer-events:auto}
+.gift{font-size:42px;cursor:pointer;display:inline-block;animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 0 13px #ffdb9b66)}
+@keyframes bob{50%{transform:translateY(-7px) rotate(4deg)}}
+.gift-note{font:11px Arial,sans-serif;color:#f0dcb8;margin-top:3px}
+.brand{font:9px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a9c1b1;margin-top:22px}
+.brand a{color:#e8d6ac;text-decoration:none}
+.brand a:hover{text-decoration:underline}
+#toast{position:fixed;inset:0;display:grid;place-items:center;background:#06120fc9;z-index:5;opacity:0;pointer-events:none;transition:opacity .3s;padding:24px}
+#toast.show{opacity:1;pointer-events:auto}
+.toast-card{width:min(100%,350px);padding:30px 24px;text-align:center;border:1px solid #e8d6ac66;border-radius:18px;background:linear-gradient(145deg,#244a3b,#10251f);box-shadow:0 20px 80px #0008}
+.toast-card .emoji{font-size:48px}.toast-card p{font-size:20px;line-height:1.5;color:#fff0d1}
+button{border:1px solid #e8d6ac88;background:#e8d6ac;color:#193328;border-radius:99px;padding:12px 20px;font:700 10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main class="wrap">
+ <div class="eyebrow">A little Christmas surprise</div>
+ <h1>Something special<br>is waiting for you</h1>
+ <p class="sub">A little card, a little magic, and a warm wish for you.</p>
+ <div class="scene">
+  <div class="card" id="card" role="button" tabindex="0" aria-label="Open Christmas card">
+   <div class="cover">
+    <div class="wreath">🎄</div>
+    <div class="cover-title">Merry<br>Christmas</div>
+    <div class="cover-small">with warm wishes</div>
+   </div>
+   <div class="inside">
+    <div class="tree">🌟</div>
+    <h2>Merry Christmas!</h2>
+    <p>May your world be filled with happiness, little surprises, cozy moments and countless reasons to smile.</p>
+    <div class="signature">Wishing you a beautiful season</div>
+   </div>
+  </div>
+ </div>
+ <div class="hint" id="hint">Tap the card to open it ✨</div>
+ <div class="gift-area" id="giftArea">
+  <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open Christmas gift">🎁</div>
+  <div class="gift-note">Psst… there's a little something more. Tap the gift.</div>
+ </div>
+ <div class="brand">A little creation · <a href="https://itsankitverma.com" target="_blank" rel="noopener">Powered by itsankitverma.com</a></div>
+</main>
+<div id="toast">
+ <div class="toast-card">
+  <div class="emoji">✨❤️✨</div>
+  <p>May the magic of Christmas stay with you, and may life bring you beautiful things in the most unexpected ways.</p>
+  <button id="close">Close</button>
+ </div>
+</div>
+<script>
+const card=document.getElementById('card'),giftArea=document.getElementById('giftArea'),hint=document.getElementById('hint');
+let opened=false;
+function melody(){try{let A=window.AudioContext||window.webkitAudioContext;if(!A)return;let a=new A();[523.25,659.25,783.99,1046.5,783.99].forEach((f,i)=>{let o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,a.currentTime+i*.18);g.gain.exponentialRampToValueAtTime(.055,a.currentTime+i*.18+.04);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+i*.18+.48);o.connect(g);g.connect(a.destination);o.start(a.currentTime+i*.18);o.stop(a.currentTime+i*.18+.5)})}catch(e){}}
+function openCard(){if(opened)return;opened=true;card.classList.add('open');melody();hint.textContent='A little wish, just for you';setTimeout(()=>giftArea.classList.add('show'),850)}
+card.addEventListener('click',openCard);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard()}});
+function openGift(){document.getElementById('toast').classList.add('show');melody()}
+document.getElementById('gift').addEventListener('click',openGift);document.getElementById('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+document.getElementById('close').onclick=()=>document.getElementById('toast').classList.remove('show');
+const c=document.getElementById('snow'),x=c.getContext('2d');let flakes=[];
+function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:85},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2,v:.35+Math.random()*.8,dr:(Math.random()-.5)*.35}))}
+addEventListener('resize',resize);resize();
+function snow(){x.clearRect(0,0,innerWidth,innerHeight);x.fillStyle='#fff';flakes.forEach(f=>{f.y+=f.v;f.x+=f.dr;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}if(f.x<0)f.x=innerWidth;if(f.x>innerWidth)f.x=0;x.globalAlpha=.25+Math.random()*.45;x.beginPath();x.arc(f.x,f.y,f.r,0,Math.PI*2);x.fill()});x.globalAlpha=1;requestAnimationFrame(snow)}snow();
+</script>
+</body>
+</html>
